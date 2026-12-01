@@ -4,7 +4,7 @@
 
 ## 들어가며
 
-평균 응답시간은 거짓말을 한다. 이 장은 p99와 Little's Law, 부하 테스트로 성능을 제대로 재는 법을 본 뒤, 더 큰 기계(scale-up)냐 더 많은 기계(scale-out)냐의 선택, 'You are not Google' — 중소 규모 회사들의 실제 스케일, 그리고 기계를 늘린 뒤 일을 어떻게 나누는지(라운드로빈에서 P2C·LPT까지)를 다룬다.
+평균 응답시간은 거짓말을 한다. 이 장은 p99와 Little's Law, 부하 테스트로 성능을 제대로 재는 법을 본 뒤, 더 큰 기계(scale-up)냐 더 많은 기계(scale-out)냐의 선택, 'You are not Google' — 중소 규모 회사들의 실제 스케일을 다룬다. 기계를 늘린 뒤 일을 어떻게 나누는지(라운드로빈에서 P2C·Prequal·LPT까지)는 다음 페이지 9.4에서 다룬다.
 
 ---
 
@@ -373,150 +373,6 @@ flowchart TD
 **Redis가 "필요해서"가 아니라 측정된 병목일 때.** 단일 DB로 충분하면 `db-atomic` 같은
 단순 해법이 더 빠르고 단순하다. 위 4개 회사의 "단순함 우선"과 같은 결.
 
-## 9.4 부하 분산 — "순서대로 나누기"에서 "빨리 끝날 곳 고르기"로
-
-### 9.4.0 30초 직관 — 마트 계산대
-
-마트 계산대가 다섯 개 있다. 가장 단순한 방법은 손님을 1번, 2번, 3번… 순서대로 보내는 것이다. 이게 **라운드로빈**(round robin)이다. "여기 3명, 저기 3명"처럼 머릿수를 똑같이 맞춘다.
-
-그런데 어떤 손님은 물건이 2개고, 어떤 손님은 카트가 가득하다. 어떤 계산원은 신입이라 느리다. 머릿수를 맞춰도 줄 길이는 전혀 안 맞는다. 그래서 요즘 부하 분산은 "몇 명 보냈나"가 아니라 "**지금 누가 덜 밀렸나, 어디가 빨리 끝나나**"를 본다.
-
-더 놀라운 점이 있다. 줄 다섯 개를 전부 볼 필요가 없다. **아무 줄이나 두 개만 골라 짧은 쪽에 서도** 거의 전부 본 것만큼 좋다. 이게 요즘 로드밸런서의 기본값인 **P2C**(Power of Two Choices)다. 이 문제를 확률로 처음 분석할 때 쓴 모델 이름도 마침 "슈퍼마켓 모델"이다.
-
-### 9.4.1 세대별로 보는 알고리즘
-
-| 세대 | 무엇을 보나 | 대표 알고리즘 | 약점 |
-|---|---|---|---|
-| ① 정적 | 아무것도 안 봄(순서·가중치만) | 라운드로빈, 가중 라운드로빈(WRR), 해시·일관 해시 | 요청 무게·서버 속도 차이를 모름 |
-| ② 연결·요청 수 | 지금 처리 중인 개수 | 최소 연결(least connections), 최소 미처리 요청(LOR) | 전 서버를 다 봐야 하고, 모두가 같은 서버로 몰림 |
-| ③ 무작위 둘 중 하나 | 두 대만 뽑아 비교 | P2C(Envoy `LEAST_REQUEST` 기본) | 신호가 "개수"뿐이면 느린 서버를 못 가림 |
-| ④ 지연 인식 | 최근 응답시간 + 처리 중 개수 | Peak EWMA(Finagle·Linkerd·Envoy) | 지연 측정이 흔들리면 같이 흔들림 |
-| ⑤ 지연 + 처리 중 요청 | 탐침(probe)으로 직접 물어봄 | Prequal(Google, NSDI 2024) | 탐침 비용, 구현 복잡도 |
-
-*(표 설명: 위에서 아래로 갈수록 서버의 "지금 상태"를 더 많이 본다. ①은 순서만, ②는 처리 중인 요청 수를, ③은 그걸 두 대만 골라 싸게 보고, ④는 응답시간까지, ⑤는 서버에 직접 물어 처리 중 요청 수와 예상 지연을 함께 본다.)*
-
-용어 몇 개만 짚는다.
-
-- **가중 라운드로빈**(WRR, Weighted Round Robin): 서버마다 가중치를 줘서 센 서버에 더 보낸다. Google SRE 책 20장은 클라이언트가 서버마다 "처리 능력 점수"를 두고 그 비율대로 라운드로빈하는 방식을 설명한다.
-- **최소 미처리 요청**(LOR, Least Outstanding Requests): 아직 응답이 안 온 요청이 가장 적은 서버로 보낸다. AWS ALB가 2019년에 추가한 옵션이다(기본값은 여전히 라운드로빈).
-- **EWMA**(Exponentially Weighted Moving Average, 지수 가중 이동 평균): 최근 값에 더 큰 무게를 주는 평균. **Peak EWMA**는 응답시간이 튀면 바로 반영하고 천천히 내려오게 해서, 느려진 서버를 빨리 피한다. Envoy 문서는 비용을 `RTT_peak_ewma × (active_requests + 1)`로 계산한다고 적는다.
-- **RIF**(Requests In Flight, 처리 중 요청 수): 서버가 지금 쥐고 있는 요청 개수. LOR이 보는 것과 같은 신호다.
-
-### 9.4.2 왜 CPU 사용률로 나누면 안 되나
-
-직관적으로는 "CPU가 덜 바쁜 서버로 보내면 되지 않나?" 싶다. Google의 2024년 논문 제목이 이 질문에 대한 답이다. "**Load is not what you should balance**"(나눠야 할 것은 부하가 아니다).
-
-이유는 셋이다.
-
-1. **CPU는 늦은 신호다.** 몇 초 단위로 모은 평균이라, 요청이 몰리는 순간을 따라가지 못한다.
-2. **CPU가 낮다고 빠른 게 아니다.** 디스크·DB·락을 기다리는 서버는 CPU가 놀면서도 느리다.
-3. **고장 난 서버가 가장 한가해 보인다.** 오류를 즉시 반환하는 서버는 CPU도 처리 중 요청도 적다. 그래서 "가장 덜 바쁜 곳" 규칙이 그 서버로 요청을 몰아준다. SRE 책은 이 함정을 최소 부하 라운드로빈(Least-Loaded Round Robin)의 약점으로 든다.
-
-그래서 Prequal은 CPU 대신 처리 중 요청 수(RIF)와 예상 지연을 서버에 직접 물어(탐침) 고른다. 논문은 YouTube 등에 적용해 꼬리 지연과 오류율, 자원 사용이 크게 줄었다고 보고한다.
-
-### 9.4.3 P2C — 왜 "둘"이면 충분한가
-
-공 n개를 상자 n개에 던지는 문제로 생각한다.
-
-- **한 번 무작위로 던지면** 가장 꽉 찬 상자에 공이 약 $\frac{\log n}{\log\log n}$개 쌓인다.
-- **무작위로 두 상자를 보고 덜 찬 쪽에 던지면** 이게 약 $\log\log n$으로 줄어든다. 지수적으로 좋아진다.
-- **셋, 넷을 보면** 상수배만큼만 더 좋아진다.
-
-Mitzenmacher 등의 정리에 따르면 선택지가 하나에서 둘로 늘 때 효과가 가장 크고, 그 뒤로는 거의 늘지 않는다. 그래서 Envoy의 최소 요청 정책은 기본값으로 무작위 두 대(`choice_count: 2`)를 본다.
-
-P2C에는 숨은 장점도 있다. 전 서버를 다 보고 "가장 덜 바쁜 곳"을 고르면, 여러 로드밸런서가 같은 서버를 동시에 고른다. 그 서버가 순간적으로 폭주하는 **몰림 현상**(herding)이다. 둘만 무작위로 보면 선택이 흩어져 몰림이 사라진다. Envoy 문서도 이 점을 P2C의 장점으로 꼽는다.
-
-### 9.4.4 LPT — 요청이 아니라 "작업"을 나눌 때
-
-요청이 계속 흘러드는 웹 트래픽과 달리, 할 일 목록이 미리 다 정해진 경우도 있다. CI에서 시험 수천 개를 러너 몇 칸에 나눠 돌리는 경우가 대표적이다. 이때 쓰는 고전 알고리즘이 **LPT**(Longest Processing Time first, 긴 작업 먼저)다.
-
-규칙은 두 줄이다.
-
-1. 작업을 오래 걸리는 순으로 줄 세운다.
-2. 하나씩 꺼내 **지금 가장 일찍 끝나는 칸**에 넣는다.
-
-```
-시험 묶음 소요(분): 9 8 7 6 5 4 3   → 러너 3칸 A·B·C
-
-9 → A          A=9   B=0   C=0
-8 → B          A=9   B=8   C=0
-7 → C          A=9   B=8   C=7
-6 → C(가장 한가) A=9   B=8   C=13
-5 → B          A=9   B=13  C=13
-4 → A          A=13  B=13  C=13
-3 → A          A=16  B=13  C=13   → 전체 16분 (합 42분 ÷ 3칸 = 최소 14분)
-```
-
-*(설명: 긴 묶음부터 가장 한가한 칸에 넣으면 뒤에 오는 짧은 묶음들이 빈틈을 메운다. 짧은 것부터 넣으면 마지막에 긴 묶음 하나가 한 칸에 남아 전체가 늦어진다.)*
-
-Graham(1969)은 LPT의 결과가 최적의 $\frac{4}{3} - \frac{1}{3m}$배(m은 칸 수)를 넘지 않음을 증명했다. 계산은 정렬 한 번이면 끝나는데, 최악이어도 최적의 133% 안쪽이라는 뜻이다.
-
-실무 포인트는 "**개수가 아니라 시간으로 나눈다**"는 것이다. 시험 파일을 칸마다 같은 개수로 나누면(라운드로빈) 무거운 파일이 한 칸에 몰려 그 칸만 늦게 끝난다. 지난 실행의 파일별 소요 시간을 기록해 두고 LPT로 나누면 칸들이 거의 동시에 끝난다. 9.4.0의 "머릿수 대신 줄 길이"와 같은 생각이다.
-
-> 용어 찾기 메모: "로드밸런싱이 요즘 lfp 같은 걸 본다"고 들었다면, 상황에 따라 다음 중 하나일 가능성이 높다. 작업을 시간 기준으로 칸에 나누는 이야기면 **LPT**, 처리 중 요청 수로 고르는 이야기면 **LOR**(Least Outstanding Requests)이나 **RIF**(Requests In Flight), 두 대만 뽑는 이야기면 **P2C**.
-
-### 9.4.5 실무 설정 이름
-
-| 제품 | 설정 | 알고리즘 |
-|---|---|---|
-| nginx | `least_conn` / `random two least_conn` | 최소 연결 / P2C |
-| Envoy | `LEAST_REQUEST`(`choice_count` 기본 2) | P2C |
-| Envoy(contrib) | Peak EWMA 정책 | 지연 인식 P2C |
-| AWS ALB | `load_balancing.algorithm.type = least_outstanding_requests` | LOR |
-| Linkerd | Peak EWMA | 지연 인식 P2C |
-
-### 9.4.6 3단 요약 (암기용)
-
-#### Q1. 라운드로빈은 왜 부족한가?
-
-- **① 결론 · WHAT** 머릿수만 맞추고 요청 무게와 서버 속도를 모른다.
-- **② 원리 · HOW** 무거운 요청이나 느린 서버가 있으면 같은 개수를 보내도 줄 길이(처리 중 요청)가 크게 달라진다. 그래서 처리 중 요청 수(LOR·RIF)나 응답시간(EWMA)을 본다.
-- **③ 확장 · TRADE-OFF** 상태를 많이 볼수록 정확하지만 정보 수집 비용과 몰림 위험이 생긴다. P2C는 두 대만 봐서 비용과 몰림을 함께 줄인다.
-
-#### Q2. 왜 CPU 사용률로 나누지 않나?
-
-- **① 결론 · WHAT** CPU는 늦고, 지연과 직접 관계가 없고, 고장 난 서버를 한가해 보이게 만든다.
-- **② 원리 · HOW** 오류를 즉시 반환하는 서버는 CPU도 낮다. 그래서 Google Prequal은 CPU 대신 처리 중 요청 수와 예상 지연을 탐침으로 묻는다.
-- **③ 확장 · TRADE-OFF** 탐침은 추가 트래픽이고, 서버가 상태를 정직하게 보고해야 한다. 작은 규모에서는 LOR이나 P2C만으로 충분한 경우가 많다.
-
-#### Q3. 시험을 러너에 나눌 때는 무엇을 쓰나?
-
-- **① 결론 · WHAT** LPT — 긴 작업부터 가장 일찍 끝나는 칸에 넣는다.
-- **② 원리 · HOW** 뒤에 오는 짧은 작업이 빈틈을 메워, 최악이어도 최적의 4/3배 안쪽으로 끝난다(Graham 1969).
-- **③ 확장 · TRADE-OFF** 파일별 소요 시간 기록이 있어야 한다. 기록이 낡으면(시험이 늘거나 느려지면) 다시 쏠리므로 소요 시간을 주기적으로 갱신한다.
-
-### 9.4.7 용어 사전
-
-| 용어 | 원어 | 한 줄 뜻 |
-|---|---|---|
-| 라운드로빈 | round robin | 순서대로 돌아가며 보내기 |
-| 가중 라운드로빈 | WRR | 가중치 비율대로 돌아가며 보내기 |
-| 최소 연결 | least connections | 열린 연결이 가장 적은 서버로 |
-| 최소 미처리 요청 | LOR | 응답 안 온 요청이 가장 적은 서버로 |
-| 처리 중 요청 수 | RIF | 서버가 지금 쥐고 있는 요청 개수 |
-| P2C | Power of Two Choices | 무작위 두 대 중 덜 바쁜 쪽 |
-| EWMA | 지수 가중 이동 평균 | 최근 값에 무게를 더 준 평균 |
-| Peak EWMA | — | 튀는 지연에 민감한 EWMA, 느린 서버를 빨리 피함 |
-| 몰림 현상 | herding | 모두가 같은 "최선" 서버로 몰리는 것 |
-| 일관 해시 | consistent hashing | 서버가 바뀌어도 키 재배치를 최소화하는 해시 |
-| LPT | Longest Processing Time first | 긴 작업부터 가장 일찍 끝나는 칸에 |
-| 탐침 | probe | 서버에 상태를 직접 묻는 가벼운 요청 |
-
-### 9.4.8 출처
-
-- Mitzenmacher, M., Richa, A., Sitaraman, R. *The Power of Two Random Choices: A Survey of Techniques and Results.* Handbook of Randomized Computing, 2001 — https://www.eecs.harvard.edu/~michaelm/postscripts/handbook2001.pdf
-- Mitzenmacher, M. *The Power of Two Choices in Randomized Load Balancing.* IEEE TPDS, 2001 — https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf
-- Wydrowski, B., Kleinberg, R., Rumble, S., Archer, A. *Load is not what you should balance: Introducing Prequal.* NSDI 2024 — https://www.usenix.org/conference/nsdi24/presentation/wydrowski
-- Google, *Site Reliability Engineering* 20장 "Load Balancing in the Datacenter" — https://sre.google/sre-book/load-balancing-datacenter/
-- Envoy, *Supported load balancers* — https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers
-- Envoy, *Peak EWMA Load Balancer* — https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/contrib/load_balancing_policies/peak_ewma/peak_ewma
-- Linkerd, *Beyond Round Robin: Load Balancing for Latency* (2016) — https://linkerd.io/2016/03/16/beyond-round-robin-load-balancing-for-latency/
-- AWS, *Application Load Balancer now supports Least Outstanding Requests* (2019) — https://aws.amazon.com/about-aws/whats-new/2019/11/application-load-balancer-now-supports-least-outstanding-requests-algorithm-for-load-balancing-requests/
-- nginx, *ngx_http_upstream_module* — https://nginx.org/en/docs/http/ngx_http_upstream_module.html
-- Graham, R. L. *Bounds on Multiprocessing Timing Anomalies.* SIAM J. Appl. Math. 17(2), 1969 — LPT의 4/3 − 1/(3m) 한계
-
----
-
 ## 함께 보기
 
 - [서문 — 이 책을 읽는 법](../preface/00-how-to-read.md)
@@ -525,6 +381,7 @@ Graham(1969)은 LPT의 결과가 최적의 $\frac{4}{3} - \frac{1}{3m}$배(m은 
 - [6장 캐시와 분산 락](ch06-cache-and-distributed-lock.md)
 - [14장 전환 사례와 판단 기준](../part4/ch14-migration-case-studies.md)
 - [17.2 CI 품질 도구와 자동화](../part5/ch17-2-ci-quality-automation.md)
+- [9.4 부하 분산](ch09-4-load-balancing.md) — 라운드로빈·P2C·Prequal HCL·LPT
 - [17.3 게이트는 사고에서 고른다](../part5/ch17-3-gates-from-incidents.md)
 - [A.3 개발 도구와 LLM](../appendix/a3-tools-and-llm.md)
 - [C.5 정렬·MoE·논문](../appendix/c5-llm-alignment-and-papers.md)
@@ -534,6 +391,6 @@ Graham(1969)은 LPT의 결과가 최적의 $\frac{4}{3} - \frac{1}{3m}$배(m은 
 
 ## 다음으로
 
-여기까지가 '무엇이 비싼가'였다. 3부에서는 그 비용을 보고 경계를 어디에 그을지 정하는 법, 즉 설계로 넘어간다.
+기계를 늘리기로 했다면, 다음 질문은 요청을 어느 기계로 보내느냐다. 부하 분산으로 간다.
 
-👉 [10장 설계의 출발점](../part3/ch10-design-starting-point.md)
+👉 [9장 성능과 스케일 · 9.4 부하 분산](ch09-4-load-balancing.md)

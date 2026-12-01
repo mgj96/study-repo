@@ -91,6 +91,10 @@ export const sidebar = [
       {
         "text": "9장 성능과 스케일",
         "link": "/book/part2/ch09-performance-and-scale"
+      },
+      {
+        "text": "9.4 부하 분산·P2C·HCL",
+        "link": "/book/part2/ch09-4-load-balancing"
       }
     ]
   },
@@ -324,7 +328,8 @@ export const parts = [
       "book/part2/ch07-1-distributed-consistency.md",
       "book/part2/ch07-2-grpc-idempotency.md",
       "book/part2/ch08-communication.md",
-      "book/part2/ch09-performance-and-scale.md"
+      "book/part2/ch09-performance-and-scale.md",
+      "book/part2/ch09-4-load-balancing.md"
     ]
   },
   {

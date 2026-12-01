@@ -25,6 +25,7 @@
 - [7장 분산 정합성 · 7.2 서비스 사이의 멱등성](book/part2/ch07-2-grpc-idempotency.md)
 - [8장 통신](book/part2/ch08-communication.md)
 - [9장 성능과 스케일](book/part2/ch09-performance-and-scale.md)
+- [9.4 부하 분산](book/part2/ch09-4-load-balancing.md)
 
 ## 3부 경계를 긋는 법
 

@@ -385,7 +385,7 @@ DORA(DevOps Research and Assessment)가 정리한 배포 성과 지표 중 둘�
 - [17.1 테스트 전략과 팀 표준](ch17-1-testing-and-standards.md) — 4단 사다리·강제 지점 3단 배선
 - [17.2 CI 품질 도구와 자동화](ch17-2-ci-quality-automation.md) — 도구 튜닝·단계형 게이트 예시
 - [17.4 보안 감사 스킬과 공격 매트릭스](ch17-4-security-audit-and-attack-matrix.md) — 적대적 검증·레드팀 점검
-- [9장 성능과 스케일](../part2/ch09-performance-and-scale.md) — 9.4 부하 분산(LPT로 시험 묶음 나누기)
+- [9.4 부하 분산](../part2/ch09-4-load-balancing.md) — LPT로 시험 묶음 나누기
 
 ---
 
