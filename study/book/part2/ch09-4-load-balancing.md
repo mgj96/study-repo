@@ -291,16 +291,24 @@ Prequal 전체를 그대로 만들 일은 드물다. 하지만 생각은 그대�
 
 ## 9.4.9 출처
 
-- Mitzenmacher, M., Richa, A., Sitaraman, R. *The Power of Two Random Choices: A Survey of Techniques and Results.* Handbook of Randomized Computing, 2001 — https://www.eecs.harvard.edu/~michaelm/postscripts/handbook2001.pdf
-- Mitzenmacher, M. *The Power of Two Choices in Randomized Load Balancing.* IEEE TPDS, 2001 — https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf
-- Wydrowski, B., Kleinberg, R., Rumble, S., Archer, A. *Load is not what you should balance: Introducing Prequal.* NSDI 2024 — https://www.usenix.org/conference/nsdi24/presentation/wydrowski · 원문 arXiv:2312.10172 https://arxiv.org/abs/2312.10172 (9.4.5는 이 원문을 직접 읽고 정리)
-- Google, *Site Reliability Engineering* 20장 "Load Balancing in the Datacenter" — https://sre.google/sre-book/load-balancing-datacenter/
+**논문** (✔ = 원문 본문을 직접 읽고 정리, △ = 초록만 확인, 표시 없음 = 서지만 확인)
+
+- ✔ Wydrowski, B., Kleinberg, R., Rumble, S. M., Archer, A. *Load is not what you should balance: Introducing Prequal.* NSDI 2024 — arXiv:2312.10172, https://arxiv.org/abs/2312.10172 · 학회 페이지 https://www.usenix.org/conference/nsdi24/presentation/wydrowski (9.4.2·9.4.5의 근거)
+- Mitzenmacher, M., Richa, A. W., Sitaraman, R. *The Power of Two Random Choices: A Survey of Techniques and Results.* Handbook of Randomized Computing, 2001 — https://www.eecs.harvard.edu/~michaelm/postscripts/handbook2001.pdf (9.4.3의 $\log n / \log\log n$ → $\log\log n$ 결과는 검색 요약으로 확인)
+- Mitzenmacher, M. *The Power of Two Choices in Randomized Load Balancing.* IEEE TPDS 12(10), 2001 — https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf
+- Graham, R. L. *Bounds on Multiprocessing Timing Anomalies.* SIAM Journal on Applied Mathematics 17(2), 1969 — LPT의 $\frac{4}{3} - \frac{1}{3m}$ 한계(9.4.4)
+
+**표준·공식 문서**
+
+- Google, *Site Reliability Engineering* 20장 "Load Balancing in the Datacenter" — https://sre.google/sre-book/load-balancing-datacenter/ (가중 라운드로빈·최소 부하 라운드로빈의 약점은 검색 요약으로 확인. 같은 함정은 Prequal 원문의 싱크홀링 설명으로 다시 확인)
 - Envoy, *Supported load balancers* — https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers
 - Envoy, *Peak EWMA Load Balancer* — https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/contrib/load_balancing_policies/peak_ewma/peak_ewma
-- Linkerd, *Beyond Round Robin: Load Balancing for Latency* (2016) — https://linkerd.io/2016/03/16/beyond-round-robin-load-balancing-for-latency/
 - AWS, *Application Load Balancer now supports Least Outstanding Requests* (2019) — https://aws.amazon.com/about-aws/whats-new/2019/11/application-load-balancer-now-supports-least-outstanding-requests-algorithm-for-load-balancing-requests/
 - nginx, *ngx_http_upstream_module* — https://nginx.org/en/docs/http/ngx_http_upstream_module.html
-- Graham, R. L. *Bounds on Multiprocessing Timing Anomalies.* SIAM J. Appl. Math. 17(2), 1969 — LPT의 4/3 − 1/(3m) 한계
+
+**회사 블로그** (자체 보고)
+
+- Linkerd, *Beyond Round Robin: Load Balancing for Latency* (2016) — https://linkerd.io/2016/03/16/beyond-round-robin-load-balancing-for-latency/
 
 ---
 

@@ -206,7 +206,7 @@ $$\text{RPN} = S(\text{심각도}) \times O(\text{발생도}) \times D(\text{검
 
 **파레토 분석**은 "원인의 소수가 결과의 다수를 만든다"(80/20)는 관찰을 이용해, 사고 원인을 많은 순으로 세워 위쪽부터 막는 방법이다.
 
-코드에 적용한 것이 Adam Tornhill의 **핫스팟 분석**이다. **자주 바뀌고**(변경 빈도, change frequency) **복잡한**(complexity) 코드가 핫스팟이다. 그가 분석한 한 프로젝트에서는 핫스팟이 코드의 4%였지만 과거 결함의 72%를 차지했다. 변경 빈도는 git 이력에서, 복잡도는 정적 분석 도구에서 얻는다.
+코드에 적용한 것이 Adam Tornhill의 **핫스팟 분석**이다. **자주 바뀌고**(변경 빈도, change frequency) **복잡한**(complexity) 코드가 핫스팟이다. 그가 분석한 한 프로젝트에서는 핫스팟이 코드의 4%였지만 과거 결함의 72%를 차지했다(InfoQ 보도 기준, 원문 미확인). 변경 빈도는 git 이력에서, 복잡도는 정적 분석 도구에서 얻는다.
 
 > 이렇게 말한다: "최근 실패 파이프라인을 원인별로 세우면 상위 둘(시험 실패, 기준선 위반)이 대부분이라, 이 둘이 빨리 실패하게 순서를 바꾸는 게 먼저입니다."
 
@@ -366,16 +366,30 @@ DORA(DevOps Research and Assessment)가 정리한 배포 성과 지표 중 둘�
 
 ## 출처
 
-- 품질 게이트 개념: SonarQube 문서 "Quality gates" — https://docs.sonarsource.com/sonarqube-server/latest/instance-administration/analysis-functions/quality-gates/
-- FMEA·RPN: PTC Windchill 문서 "Understanding FMEA Calculations" — https://support.ptc.com/help/wrr/r12.0.0.0/en/wrr/GettingStartedGuide/FMEA/CalculationsFMEA.html
-- Ram Chillarege 외(1992), "Orthogonal Defect Classification — A Concept for In-Process Measurements", IEEE TSE 18(11) — https://www.chillarege.com/node/23
-- Adam Tornhill, 《Your Code as a Crime Scene》(2판 2024) 및 InfoQ 보도(2015) — https://www.infoq.com/news/2015/03/code-as-a-crime-scene
-- 단계 봉쇄 효과: SEI 블로그 "Don't Incentivize the Wrong Behaviors in Agile Development" — https://sei.cmu.edu/blog/dont-incentivize-wrong-behaviors-agile-development
-- 결함 누설·유출: BrowserStack "What is Defect Leakage" — https://www.browserstack.com/guide/defect-leakage
-- DORA 지표 정의: GitLab "DORA Metrics" — https://about.gitlab.com/topics/devops/dora-metrics/ · 공식 사이트 https://dora.dev/
-- jscpd — https://github.com/kucherenko/jscpd
-- squawk — https://github.com/sbdchd/squawk · 규칙 목록 https://squawkhq.com/docs/rules
-- OWASP DevSecOps Guideline — https://owasp.org/www-project-devsecops-guideline/
+이 절의 개념(FMEA·ODC·핫스팟·DORA)은 원문을 직접 읽지 않고 서지와 2차 자료로 확인했다. 본문의 정의는 교과서 수준의 일반 정의로 썼고, 숫자는 출처를 본문에 함께 밝혔다.
+
+**논문·책** (✔ = 원문 본문을 직접 읽고 정리, △ = 초록만 확인, 표시 없음 = 서지만 확인)
+
+- Chillarege, R., Bhandari, I. S., Chaar, J. K., Halliday, M. J., Moebus, D. S., Ray, B. K., Wong, M.-Y. *Orthogonal Defect Classification — A Concept for In-Process Measurements.* IEEE Transactions on Software Engineering 18(11), 1992 — https://www.chillarege.com/node/23 (17.3.5 ④)
+- Tornhill, A. 《Your Code as a Crime Scene》 2판, Pragmatic Bookshelf, 2024 (17.3.5 ③. 4%·72% 수치는 InfoQ 보도 기준)
+- Forsgren, N., Humble, J., Kim, G. 《Accelerate: The Science of Lean Software and DevOps》 IT Revolution, 2018 — DORA 지표의 연구 배경(17.3.5 ⑥)
+
+**표준·공식 문서**
+
+- IEC 60812, *Failure modes and effects analysis (FMEA and FMECA)* — FMEA 국제 표준(17.3.5 ②)
+- DORA 공식 사이트 — https://dora.dev/
+- SonarQube 문서 "Quality gates" — https://docs.sonarsource.com/sonarqube-server/latest/instance-administration/analysis-functions/quality-gates/ (17.3.2)
+- OWASP DevSecOps Guideline — https://owasp.org/www-project-devsecops-guideline/ (17.3.3)
+- SEI(카네기멜런 소프트웨어공학연구소) 블로그 "Don't Incentivize the Wrong Behaviors in Agile Development" — https://sei.cmu.edu/blog/dont-incentivize-wrong-behaviors-agile-development (단계 봉쇄 효과 정의)
+
+**제품 문서·회사 블로그** (2차 자료·자체 보고)
+
+- PTC Windchill 문서 "Understanding FMEA Calculations" — https://support.ptc.com/help/wrr/r12.0.0.0/en/wrr/GettingStartedGuide/FMEA/CalculationsFMEA.html (RPN 계산 예)
+- InfoQ, "Code as a Crime Scene"(2015) — https://www.infoq.com/news/2015/03/code-as-a-crime-scene (핫스팟 4%·72%)
+- BrowserStack "What is Defect Leakage" — https://www.browserstack.com/guide/defect-leakage (결함 누설·유출 정의)
+- GitLab "DORA Metrics" — https://about.gitlab.com/topics/devops/dora-metrics/ (변경 실패율·복구 시간 정의)
+- jscpd README — https://github.com/kucherenko/jscpd
+- squawk README·규칙 목록 — https://github.com/sbdchd/squawk · https://squawkhq.com/docs/rules
 
 ---
 
