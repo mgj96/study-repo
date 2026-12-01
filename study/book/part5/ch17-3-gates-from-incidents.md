@@ -384,12 +384,13 @@ DORA(DevOps Research and Assessment)가 정리한 배포 성과 지표 중 둘�
 - [15장 구조를 CI로 지키기](../part4/ch15-architecture-fitness-ci.md) — ArchUnit·freeze
 - [17.1 테스트 전략과 팀 표준](ch17-1-testing-and-standards.md) — 4단 사다리·강제 지점 3단 배선
 - [17.2 CI 품질 도구와 자동화](ch17-2-ci-quality-automation.md) — 도구 튜닝·단계형 게이트 예시
+- [17.4 보안 감사 스킬과 공격 매트릭스](ch17-4-security-audit-and-attack-matrix.md) — 적대적 검증·레드팀 점검
 - [9장 성능과 스케일](../part2/ch09-performance-and-scale.md) — 9.4 부하 분산(LPT로 시험 묶음 나누기)
 
 ---
 
 ## 다음으로
 
-본문은 여기까지다. 이 뒤의 부록은 필요할 때 골라 읽는 참고서다. 언어와 도구부터 시작한다.
+게이트를 사고에서 고르는 법을 봤다. 마지막으로 같은 생각을 보안으로 가져가, AI 보안 감사가 오탐을 어떻게 막는지와 공격자 눈으로 게이트를 점검하는 법을 본다.
 
-👉 [부록 A 언어와 도구 · A.1 Java](../appendix/a1-java.md)
+👉 [17.4 보안 감사 스킬과 공격 매트릭스](ch17-4-security-audit-and-attack-matrix.md)

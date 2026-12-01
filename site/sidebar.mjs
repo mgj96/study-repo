@@ -143,6 +143,10 @@ export const sidebar = [
         "link": "/book/part5/ch16-2-pstack-and-merge-at-scale"
       },
       {
+        "text": "16.3 컨텍스트·에이전트 메모리",
+        "link": "/book/part5/ch16-3-context-and-memory"
+      },
+      {
         "text": "17.1 테스트 전략과 팀 표준",
         "link": "/book/part5/ch17-1-testing-and-standards"
       },
@@ -153,6 +157,10 @@ export const sidebar = [
       {
         "text": "17.3 게이트는 사고에서 고른다",
         "link": "/book/part5/ch17-3-gates-from-incidents"
+      },
+      {
+        "text": "17.4 보안 감사·공격 매트릭스",
+        "link": "/book/part5/ch17-4-security-audit-and-attack-matrix"
       }
     ]
   },
@@ -343,9 +351,11 @@ export const parts = [
     "files": [
       "book/part5/ch16-1-bottleneck-moved-to-verification.md",
       "book/part5/ch16-2-pstack-and-merge-at-scale.md",
+      "book/part5/ch16-3-context-and-memory.md",
       "book/part5/ch17-1-testing-and-standards.md",
       "book/part5/ch17-2-ci-quality-automation.md",
-      "book/part5/ch17-3-gates-from-incidents.md"
+      "book/part5/ch17-3-gates-from-incidents.md",
+      "book/part5/ch17-4-security-audit-and-attack-matrix.md"
     ]
   },
   {
