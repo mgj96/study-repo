@@ -149,6 +149,10 @@ export const sidebar = [
       {
         "text": "17.2 CI 품질 도구와 자동화",
         "link": "/book/part5/ch17-2-ci-quality-automation"
+      },
+      {
+        "text": "17.3 게이트는 사고에서 고른다",
+        "link": "/book/part5/ch17-3-gates-from-incidents"
       }
     ]
   },
@@ -340,7 +344,8 @@ export const parts = [
       "book/part5/ch16-1-bottleneck-moved-to-verification.md",
       "book/part5/ch16-2-pstack-and-merge-at-scale.md",
       "book/part5/ch17-1-testing-and-standards.md",
-      "book/part5/ch17-2-ci-quality-automation.md"
+      "book/part5/ch17-2-ci-quality-automation.md",
+      "book/part5/ch17-3-gates-from-incidents.md"
     ]
   },
   {

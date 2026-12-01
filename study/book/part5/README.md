@@ -6,3 +6,4 @@
 - [16장 검증의 시대 · 16.2 pstack·하루 3만 건 머지·소프트웨어 팩토리](ch16-2-pstack-and-merge-at-scale.md)
 - [17장 테스트와 품질 게이트 · 17.1 테스트 전략과 팀 표준](ch17-1-testing-and-standards.md)
 - [17장 테스트와 품질 게이트 · 17.2 CI 품질 도구와 자동화](ch17-2-ci-quality-automation.md)
+- [17장 테스트와 품질 게이트 · 17.3 게이트는 사고에서 고른다](ch17-3-gates-from-incidents.md)

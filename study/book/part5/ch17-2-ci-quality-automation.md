@@ -656,6 +656,7 @@ LLM 리뷰는 "진짜 지적 + 그럴듯한 헛소리"가 섞여 나온다 (이�
 - [15장 구조를 CI로 지키기](../part4/ch15-architecture-fitness-ci.md)
 - [16.1 병목이 검증으로](ch16-1-bottleneck-moved-to-verification.md)
 - [17.1 테스트 전략과 팀 표준](ch17-1-testing-and-standards.md)
+- [17.3 게이트는 사고에서 고른다](ch17-3-gates-from-incidents.md)
 - [A.3 개발 도구와 LLM](../appendix/a3-tools-and-llm.md)
 - [C.2 학습 경로와 신경망 종류](../appendix/c2-curriculum-and-nn-types.md)
 
@@ -663,6 +664,6 @@ LLM 리뷰는 "진짜 지적 + 그럴듯한 헛소리"가 섞여 나온다 (이�
 
 ## 다음으로
 
-본문은 여기까지다. 이 뒤의 부록은 필요할 때 골라 읽는 참고서다. 언어와 도구부터 시작한다.
+도구를 고르고 튜닝하는 법을 봤다. 그런데 애초에 그 게이트를 왜 넣었는지, 무엇을 막으려는 것인지를 말하지 못하면 게이트는 오래가지 못한다. 다음 절은 게이트를 사고에서 고르고, 그 이유를 근거 있는 용어로 설명하는 법을 다룬다.
 
-👉 [부록 A 언어와 도구 · A.1 Java](../appendix/a1-java.md)
+👉 [17.3 게이트는 사고에서 고른다](ch17-3-gates-from-incidents.md)
