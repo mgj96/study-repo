@@ -488,7 +488,7 @@ sequenceDiagram
 
 ```
 1. 통념/유행을 기본값으로 의심한다 ("왜 다들 X 쓰지?"가 아니라 "내 병목이 X로 풀리나?")
-2. 병목을 측정한다 (추측 금지) → [scale-up vs out](../cs-fundamentals/scaling-up-vs-out.md)
+2. 병목을 측정한다 (추측 금지) → [9.2 Scale-up vs Scale-out](../part2/ch09-performance-and-scale.md)
 3. 가장 단순한(boring) 선택부터 — 인프라 추가는 비용. 못 버틸 때 도입.
 4. 경험담은 '그들의 맥락'. 정답이 아니라 사고의 보기(option)로 수집한다.
 ```
