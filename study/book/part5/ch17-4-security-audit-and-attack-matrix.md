@@ -24,6 +24,23 @@ AI 보안 감사도 같다. 한 에이전트가 "여기 SQL 주입이 있다"고
 
 LLM에게 "이 코드에서 취약점을 찾아라"라고 하면 거의 언제나 뭔가를 찾아 온다. 문제는 그중 상당수가 오탐이라는 것이다. 17.3.5에서 본 대로 오탐이 많은 게이트는 경보 피로를 부르고, 결국 진짜 경고까지 무시하게 만든다.
 
+이건 감이 아니라 논문으로 측정된 사실이다. 두 연구를 원문으로 확인했다.
+
+**Ullah 외(2024), "LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?)", IEEE S&P 2024** (arXiv:2312.12575). 평가 틀 SecLLMHolmes를 만들어, 당시 가장 뛰어난 LLM 8개를 C·Python의 대표 취약점 8종, 코드 시나리오 228개로 시험했다.
+
+- **모든 모델의 오탐률이 높았고**, 이미 고쳐진(patched) 코드도 여전히 취약하다고 표시했다.
+- **같은 질문에 실행마다 답이 바뀌었다**(비결정성).
+- 취약점을 맞혀도 **그 근거 설명은 틀린 경우가 많았다**.
+- 함수·변수 이름만 바꾸거나 라이브러리 함수를 추가해도 PaLM2는 26%, GPT-4는 17%의 경우에서 답이 틀어졌다.
+- 실제 오픈소스 CVE에서는 탐지에 실패했다.
+
+**Ding 외(2025), "Vulnerability Detection with Code Language Models: How Far Are We?", ICSE 2025** (arXiv:2403.18624). 기존 취약점 데이터셋에 라벨 오류와 중복이 많아 성능이 부풀려져 있다는 걸 보이고, 정제한 데이터셋 PrimeVul을 만들었다.
+
+- 최신 7B 모델이 기존 BigVul에서는 F1 68.26%였는데, PrimeVul에서는 **3.09%** 였다.
+- GPT-3.5·GPT-4도 가장 엄격한 설정에서는 **무작위로 찍는 수준**이었다.
+
+(Ding 외는 초록에서 확인한 수치다.) 둘 다 2023~2024년 모델 기준이라 지금 모델은 더 낫다. 하지만 "그럴듯하게 찾아 오는 것"과 "실제로 맞는 것"의 차이가 크고, 그 차이를 **벤치마크조차 과대평가한다**는 구조적 교훈은 그대로다.
+
 그래서 요즘 AI 보안 도구는 "몇 개 찾았나"보다 "**찾은 것 중 몇 개를 믿을 수 있나**"로 경쟁한다. BugHunter도 보고서를 내기 전에 "7-Question Gate"(대상이 허가 범위 안인가, 인정되는 영향인가 등)를 통과해야 하고, 가설을 먼저 세우고 검증한 뒤에 보고서를 쓰라고 강조한다. 출발점이 같다. **AI가 만든 결과는 생산보다 검증이 비싸다**(16.1).
 
 ---
@@ -70,7 +87,22 @@ flowchart LR
 
 또 하나 눈여겨볼 것은 **실행 격리 조건**이다. 대상 코드를 빌드·실행해야 하는 검증은 외부 네트워크를 끈 OS 수준 샌드박스에서만 하고, 그런 환경이 없으면 실행하지 않고 `needs_validation`으로 둔다.
 
-**핵심 요약**: AI 보안 감사의 핵심은 "찾기"가 아니라 "반박해 보기"다. 발견자와 판정자를 나누고, 모르는 것은 모른다고 따로 둔다.
+### 17.4.2.1 논문 근거 — 왜 "스스로 검증"은 약한가
+
+"찾은 에이전트가 검증하지 않는다"는 원칙에도 근거가 있다.
+
+**Huang 외(2024), "Large Language Models Cannot Self-Correct Reasoning Yet", ICLR 2024** (arXiv:2310.01798). 외부 피드백 없이 모델이 자기 답을 다시 보고 고치는 **내재적 자기 수정**(intrinsic self-correction)을 평가했다.
+
+- 외부 피드백 없이 자기 수정을 시키면 추론 성능이 오르지 않았고, **대부분 오히려 떨어졌다**.
+- 앞선 연구들이 보고한 개선은 **정답 라벨**(oracle label)을 써서 "언제 멈출지"를 알려 준 덕분이었다.
+- 같은 수의 응답을 쓰는 단순 다수결(self-consistency)과 비교하면, 여러 에이전트 토론(multi-agent debate)도 더 낫지 않았다.
+
+여기서 중요한 함의가 둘 나온다.
+
+1. **같은 에이전트의 자기 검증은 믿기 어렵다.** 그래서 발견자와 검증자를 나눈다.
+2. **다른 LLM이 반박하는 것만으로도 충분하지 않을 수 있다.** 그것도 결국 LLM의 판단이기 때문이다. Cloudflare 스킬이 "완전한 출처 추적과 **관찰된 결과**"를 확정 조건으로 걸고, 실행은 샌드박스에서, 결과는 스키마 검사기로 확인하는 이유가 여기 있다. **모델 밖의 신호**(실행 결과, 코드 위치, 스키마)가 있어야 검증이 단단해진다.
+
+**핵심 요약**: AI 보안 감사의 핵심은 "찾기"가 아니라 "반박해 보기"다. 발견자와 판정자를 나누고, 모르는 것은 모른다고 따로 두고, 가능하면 모델 밖의 신호로 확정한다.
 
 ---
 
@@ -191,18 +223,35 @@ ATT&CK는 실제 공격 사례에서 관찰된 행동을 두 축으로 정리한
 | PPE | Poisoned Pipeline Execution | CI 설정을 오염시켜 파이프라인에서 악성 동작을 실행 |
 | SCA | Software Composition Analysis | 의존성의 알려진 취약점 검사 |
 | SARIF | Static Analysis Results Interchange Format | 정적 분석 결과 표준 형식 |
+| 내재적 자기 수정 | intrinsic self-correction | 외부 피드백 없이 모델이 자기 답을 고치는 것 |
+| 정답 라벨 | oracle label | 정답을 알려 주는 외부 신호 |
+| 비결정성 | non-determinism | 같은 입력에 실행마다 답이 달라지는 성질 |
 
 ---
 
 ## 출처
 
+**논문** (✔ = 원문 본문을 직접 읽고 정리, △ = 초록만 확인)
+
+- ✔ Ullah, S., Han, M., Pujar, S., Pearce, H., Coskun, A., Stringhini, G. *LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?): A Comprehensive Evaluation, Framework, and Benchmarks.* IEEE S&P 2024 — arXiv:2312.12575, https://arxiv.org/abs/2312.12575
+- △ Ding, Y., Fu, Y., Ibrahim, O., Sitawarin, C., Chen, X., Alomair, B., Wagner, D., Ray, B., Chen, Y. *Vulnerability Detection with Code Language Models: How Far Are We?* ICSE 2025 — arXiv:2403.18624, https://arxiv.org/abs/2403.18624
+- ✔ Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., Song, X., Zhou, D. *Large Language Models Cannot Self-Correct Reasoning Yet.* ICLR 2024 — arXiv:2310.01798, https://arxiv.org/abs/2310.01798
+
+**표준·공식 문서**
+
+- MITRE ATT&CK Enterprise Matrix — https://attack.mitre.org/matrices/enterprise/
+- Strom, B. E. 외. *MITRE ATT&CK: Design and Philosophy.* MITRE 기술 보고서 — https://www.mitre.org/sites/default/files/publications/pr-18-0944-11-mitre-attack-design-and-philosophy.pdf
+- OWASP Top 10 CI/CD Security Risks — https://owasp.org/www-project-top-10-ci-cd-security-risks/
+
+**제품 README·회사 블로그** (설계 설명과 수치는 각 프로젝트의 자체 보고)
+
 - cloudflare/security-audit-skill README(2026-12-01 기준) — https://github.com/cloudflare/security-audit-skill
 - Cloudflare 블로그, "Build your own vulnerability harness" — https://blog.cloudflare.com/build-your-own-vulnerability-harness
 - elementalsouls/Claude-BugHunter README(2026-12-01 기준) — https://github.com/elementalsouls/Claude-BugHunter
-- MITRE ATT&CK Enterprise Matrix — https://attack.mitre.org/matrices/enterprise/
-- MITRE, "MITRE ATT&CK: Design and Philosophy" — https://www.mitre.org/sites/default/files/publications/pr-18-0944-11-mitre-attack-design-and-philosophy.pdf
-- OWASP Top 10 CI/CD Security Risks — https://owasp.org/www-project-top-10-ci-cd-security-risks/
-- 트렌딩 기록: trending-news 일별 리포트(2026-11-16 ~ 11-30) — https://github.com/mgj96/trending-news/tree/main/outputs
+
+**트렌드 기록**
+
+- trending-news 일별 리포트(2026-11-16 ~ 11-30) — https://github.com/mgj96/trending-news/tree/main/outputs
 
 ---
 

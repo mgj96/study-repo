@@ -37,6 +37,24 @@
 
 Anthropic은 2025년 글 "Effective context engineering for AI agents"에서 이 흐름을 정리했다. 요지는 컨텍스트가 **한정된 자원**이라는 것이다. 많이 넣을수록 좋은 게 아니라, 원하는 결과를 낼 가능성이 가장 높은 **가장 작은 고신호 토큰 묶음**을 찾는 게 목표다. 그 수단으로 적시 검색, 압축, 구조화 메모, 서브에이전트(깨끗한 창에서 일하고 요약만 돌려주기)를 든다.
 
+### 16.3.1.1 논문 근거 — 길게 넣으면 정말 덜 쓰나
+
+"컨텍스트 부패"는 감이 아니라 측정된 현상이다. 두 연구를 원문으로 확인했다.
+
+**Liu 외(2024), "Lost in the Middle", TACL** (arXiv:2307.03172). 여러 문서 중 답이 든 문서 하나를 찾아 답하는 과제에서, 답이 든 문서의 **위치만** 바꿔 봤다.
+
+- 성능이 **U자 곡선**을 그렸다. 관련 정보가 입력의 **맨 앞**(첫머리 편향, primacy bias)이나 **맨 뒤**(최근 편향, recency bias)에 있을 때 가장 좋고, **가운데**에 있으면 크게 떨어졌다. 긴 문맥 전용 모델도 마찬가지였다.
+- GPT-3.5-Turbo는 관련 문서가 가운데 있을 때, 문서를 **아예 안 주고** 기억만으로 답할 때(closed-book, 56.1%)보다도 성적이 낮았다.
+- 검색기로 문서를 가져다 붙이는 실험에서는, 검색기가 찾아 오는 정답 비율(재현율)은 문서 수를 늘릴수록 계속 올랐지만 **모델 성능은 훨씬 먼저 포화**됐다. 20개를 넘게 넣어도 성능은 조금밖에 오르지 않았다.
+
+**Hong·Troynikov·Huber(2025), "Context Rot", Chroma 기술 보고서**(동료 심사 논문은 아님). GPT-4.1, Claude 4, Gemini 2.5, Qwen3 등 18개 모델을 일부러 아주 단순한 과제로 시험했다.
+
+- 그런데도 입력이 길어질수록 성능이 떨어졌고, 그 양상은 **고르지 않고 예측하기 어려웠다**.
+- 질문과 주제가 비슷하지만 답은 아닌 **방해 문장**(distractor)이 섞이면 더 나빠졌다.
+- 대화형 질의응답(LongMemEval)에서는 관련 부분만 준 **집중 입력**(약 300토큰)과, 관련 없는 내용까지 포함한 **전체 입력**(약 113k토큰)을 비교했다.
+
+두 연구의 결론은 같다. **창이 크다고 그 안을 고르게 쓰지 않는다.** 그래서 "다 넣고 모델이 알아서 찾게" 대신 "필요한 것만 넣기"가 설계 원칙이 된다. 단, 두 연구 모두 당시 모델 기준이므로 숫자 자체보다 **경향**을 가져간다.
+
 **핵심 요약**: 컨텍스트는 넓을수록 좋은 게 아니라 깨끗할수록 좋다. 넣는 것보다 빼는 설계가 핵심이다.
 
 ---
@@ -79,7 +97,7 @@ flowchart LR
 1. **훅으로 가로챈다.** 도구가 실행되기 직전(`PreToolUse`)에 호출을 검사한다. 16KB(`OUTPUT_CAP` 16,384B)가 넘는 파일 통째 읽기, `cat`·`tail` 같은 파일 덤프, curl·WebFetch 같은 호출을 멈추고, 대신 쓸 `ctx_*` 도구를 알려 준다.
 2. **샌드박스에서 스크립트를 돌린다**(Code Mode). 에이전트가 데이터를 직접 읽는 대신 짧은 스크립트를 보내고, 스크립트가 **출력한 것만** 창에 들어온다. README 예시로는 1,039,898B짜리 JSON 5,000건을 처리하고 창에는 254B만 돌아왔다.
 3. **전체 출력은 색인에 넣는다.** 최대 4KB 조각으로 나눠 SQLite FTS5 표 두 개(단어용 Porter 어간 표, 경로·이름용 trigram 표)에 넣는다.
-4. **검색은 두 순위를 합친다.** 각 표를 BM25로 순위를 매기고, 두 목록을 RRF(Reciprocal Rank Fusion, 점수 = 1/(60 + 순위))로 합친다.
+4. **검색은 두 순위를 합친다.** 각 표를 BM25로 순위를 매기고, 두 목록을 RRF(Reciprocal Rank Fusion, 점수 = 1/(60 + 순위))로 합친다. 둘 다 정보 검색 분야의 고전이다. BM25는 Robertson·Zaragoza(2009)가 정리한 확률적 관련성 모형이고, RRF와 상수 60은 Cormack·Clarke·Büttcher(SIGIR 2009)에서 나왔다(두 문헌은 서지만 확인, 원문은 읽지 않음).
 5. **압축 때도 버티게 한다.** 호스트가 창을 압축할 때 최대 2,048B짜리 상태 스냅숏을 남기고, 압축 뒤 에이전트가 `ctx_resume`으로 그걸 다시 읽는다.
 
 프로젝트가 직접 잰 벤치마크로는, 원본 출력이 10KB 이상인 36개 경우에서 창에 들어간 양이 원본보다 중앙값 99.4% 작았다(2026-11-01, macOS arm64, 자체 측정). 자체 벤치마크이므로 숫자는 "이런 방향의 효과가 있다" 정도로 읽는다.
@@ -112,7 +130,20 @@ flowchart LR
 
 주의할 점도 README에 적혀 있다. 메모리는 `~/.claude-mem`에 로컬로 저장되지만, **익명 사용 통계는 기본으로 켜져 있고**(`npx claude-mem telemetry disable`로 끔), 관찰을 만드는 모델로 호스팅 관찰자를 고르면 활동 기록이 외부 모델을 거친다. 회사 코드에 쓰기 전에 이 둘을 먼저 확인한다.
 
-**핵심 요약**: claude-mem은 "무슨 일이 있었나"를 자동으로 기록하고, 다음 세션에는 색인만 준다. 자세한 건 필요할 때만 ID로 꺼낸다.
+### 16.3.4.1 논문 근거 — 이 설계는 어디서 왔나
+
+두 도구의 뼈대는 연구에서 먼저 나왔다.
+
+**Packer 외(2023), "MemGPT: Towards LLMs as Operating Systems"** (arXiv:2310.08560, 프리프린트). 운영체제의 가상 메모리처럼, 빠른 메모리(컨텍스트 창)와 느린 메모리(외부 저장소) 사이에서 데이터를 옮겨 "창보다 큰 기억"이 있는 것처럼 보이게 하는 **가상 컨텍스트 관리**(virtual context management)를 제안했다. 큰 문서 분석과, 여러 세션에 걸쳐 사용자를 기억하는 대화에서 평가했다. "창에는 색인, 나머지는 밖에, 필요할 때 옮겨 온다"는 context-mode·claude-mem의 구조가 바로 이것이다.
+
+**Park 외(2023), "Generative Agents: Interactive Simulacra of Human Behavior"** (UIST 2023, arXiv:2304.03442). 에이전트 25명이 사는 가상 마을을 만들면서, 경험 전체를 자연어로 기록하는 **기억 흐름**(memory stream)을 설계했다. 원문에서 확인한 핵심은 둘이다.
+
+- **무엇을 꺼낼지 점수로 고른다.** 점수 = 최근성 + 중요도 + 관련성. 셋을 0~1로 정규화하고, 구현에서는 가중치를 모두 1로 뒀다. 최근성은 마지막으로 꺼낸 뒤 지난 (게임 속) 시간에 따라 0.995씩 줄어든다. 중요도는 모델에게 1~10점으로 매기게 한다. 원문 예로는 "방 청소"가 2점, "좋아하는 사람에게 데이트 신청"이 8점이었다. 이렇게 고른 기억 중 창에 들어가는 만큼만 넣는다.
+- **관찰만으로는 부족해서 반성(reflection)을 둔다.** 관찰 기억만 가진 에이전트에게 "한 시간을 같이 보낼 사람을 고르라"고 하면, 그냥 가장 자주 마주친 사람을 골랐다. 그래서 관찰을 주기적으로 묶어 "나는 연구에 몰두하는 사람이다" 같은 **상위 생각**으로 합성하는 단계를 넣었다. 실험에서 관찰·계획·반성을 하나씩 빼 보니 셋 모두 행동의 그럴듯함에 꼭 필요했다.
+
+이 두 번째 발견이 16.3.5의 "무엇"과 "왜" 구분과 정확히 겹친다. 관찰을 쌓는 것만으로는 판단의 근거가 생기지 않고, 그걸 **해석해 상위 문장으로 남기는 단계**가 따로 있어야 한다.
+
+**핵심 요약**: claude-mem은 "무슨 일이 있었나"를 자동으로 기록하고, 다음 세션에는 색인만 준다. 자세한 건 필요할 때만 ID로 꺼낸다. 이 구조는 MemGPT의 가상 컨텍스트 관리, Generative Agents의 기억 흐름과 같은 계보다.
 
 ---
 
@@ -193,15 +224,37 @@ flowchart LR
 | RRF | Reciprocal Rank Fusion | 여러 순위 목록을 1/(k+순위)로 합치기 |
 | 의도부채 | intent debt | "왜 이렇게 만들었나"가 휘발되는 것 |
 | 낡은 기억 | stale memory | 지금 상태와 달라진 메모 |
+| 첫머리·최근 편향 | primacy / recency bias | 입력의 맨 앞·맨 뒤 정보를 더 잘 쓰는 경향 |
+| 방해 문장 | distractor | 질문과 비슷하지만 답은 아닌 문장 |
+| 가상 컨텍스트 관리 | virtual context management | 창과 외부 저장소 사이에서 데이터를 옮겨 큰 기억처럼 보이게 하기(MemGPT) |
+| 기억 흐름 | memory stream | 경험 전체를 자연어로 쌓은 기록(Generative Agents) |
+| 반성 | reflection | 관찰을 묶어 상위 생각으로 합성하는 단계 |
 
 ---
 
 ## 출처
 
+**논문·기술 보고서** (✔ = 원문 본문을 직접 읽고 정리, △ = 초록만 확인)
+
+- ✔ Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., Liang, P. *Lost in the Middle: How Language Models Use Long Contexts.* TACL, 2024 — arXiv:2307.03172, https://arxiv.org/abs/2307.03172
+- ✔ Hong, K., Troynikov, A., Huber, J. *Context Rot: How Increasing Input Tokens Impacts LLM Performance.* Chroma Technical Report, 2025-07-14(동료 심사 아님) — https://research.trychroma.com/context-rot
+- △ Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., Gonzalez, J. E. *MemGPT: Towards LLMs as Operating Systems.* arXiv:2310.08560, 2023(프리프린트) — https://arxiv.org/abs/2310.08560
+- ✔ Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., Bernstein, M. S. *Generative Agents: Interactive Simulacra of Human Behavior.* UIST 2023 — arXiv:2304.03442, https://arxiv.org/abs/2304.03442
+- Robertson, S., Zaragoza, H. *The Probabilistic Relevance Framework: BM25 and Beyond.* Foundations and Trends in Information Retrieval 3(4), 2009(서지만 확인)
+- Cormack, G. V., Clarke, C. L. A., Büttcher, S. *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods.* SIGIR 2009(서지만 확인)
+
+**공식 문서·블로그**
+
 - Anthropic Applied AI, "Effective context engineering for AI agents" (2025) — https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+
+**제품 README** (숫자는 각 프로젝트의 자체 보고)
+
 - mksglu/context-mode README(2026-12-01 기준) — https://github.com/mksglu/context-mode
 - thedotmack/claude-mem README(2026-12-01 기준) — https://github.com/thedotmack/claude-mem
-- 트렌딩 기록: trending-news 일별 리포트 — https://github.com/mgj96/trending-news/tree/main/outputs
+
+**트렌드 기록**
+
+- trending-news 일별 리포트 — https://github.com/mgj96/trending-news/tree/main/outputs
 
 ---
 
