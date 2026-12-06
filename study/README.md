@@ -37,6 +37,7 @@
 ## 4부 운영 중인 구조 바꾸기
 
 - [14장 전환 사례와 판단 기준](book/part4/ch14-migration-case-studies.md)
+- [14장 전환 사례와 판단 기준 · 14.3 실무 사례 — 레거시를 켠 채 새 솔루션 올리기](book/part4/ch14-3-live-coexistence-cutover.md)
 - [15장 구조를 CI로 지키기](book/part4/ch15-architecture-fitness-ci.md)
 
 ## 5부 AI 시대의 검증
@@ -60,6 +61,7 @@
 - [부록 C AI·머신러닝 · C.6 깊이·층별 특화와 YOLO](book/appendix/c6-layers-and-yolo.md)
 - [부록 C AI·머신러닝 · C.7 YOLO vs SAM 2](book/appendix/c7-yolo-vs-sam.md)
 - [부록 C AI·머신러닝 · C.8 랭킹 알고리듬과 정리](book/appendix/c8-ranking-and-log.md)
+- [부록 C AI·머신러닝 · C.9 지어내지 않는 챗봇](book/appendix/c9-faq-chatbot-without-generation.md)
 - [부록 D 그래픽스와 Unity · D.1 컴퓨터 그래픽스](book/appendix/d1-graphics.md)
 - [부록 D 그래픽스와 Unity · D.2 렌더링 수학과 ML 비교](book/appendix/d2-rendering-math.md)
 - [부록 D 그래픽스와 Unity · D.3 Unity GC](book/appendix/d3-unity-gc.md)

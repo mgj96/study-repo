@@ -14,6 +14,7 @@
 - [부록 C AI·머신러닝 · C.6 깊이·층별 특화와 YOLO](c6-layers-and-yolo.md)
 - [부록 C AI·머신러닝 · C.7 YOLO vs SAM 2](c7-yolo-vs-sam.md)
 - [부록 C AI·머신러닝 · C.8 랭킹 알고리듬과 정리](c8-ranking-and-log.md)
+- [부록 C AI·머신러닝 · C.9 지어내지 않는 챗봇](c9-faq-chatbot-without-generation.md)
 - [부록 D 그래픽스와 Unity · D.1 컴퓨터 그래픽스](d1-graphics.md)
 - [부록 D 그래픽스와 Unity · D.2 렌더링 수학과 ML 비교](d2-rendering-math.md)
 - [부록 D 그래픽스와 Unity · D.3 Unity GC](d3-unity-gc.md)

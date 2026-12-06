@@ -129,6 +129,10 @@ export const sidebar = [
         "link": "/book/part4/ch14-migration-case-studies"
       },
       {
+        "text": "14.3 실무 사례 — 레거시 옆에 새 솔루션",
+        "link": "/book/part4/ch14-3-live-coexistence-cutover"
+      },
+      {
         "text": "15장 구조를 CI로 지키기",
         "link": "/book/part4/ch15-architecture-fitness-ci"
       }
@@ -235,6 +239,10 @@ export const sidebar = [
           {
             "text": "C.8 X 랭킹 알고리듬·정리",
             "link": "/book/appendix/c8-ranking-and-log"
+          },
+          {
+            "text": "C.9 지어내지 않는 챗봇",
+            "link": "/book/appendix/c9-faq-chatbot-without-generation"
           }
         ]
       },
@@ -347,6 +355,7 @@ export const parts = [
     "title": "4부 운영 중인 구조 바꾸기",
     "files": [
       "book/part4/ch14-migration-case-studies.md",
+      "book/part4/ch14-3-live-coexistence-cutover.md",
       "book/part4/ch15-architecture-fitness-ci.md"
     ]
   },
@@ -379,6 +388,7 @@ export const parts = [
       "book/appendix/c6-layers-and-yolo.md",
       "book/appendix/c7-yolo-vs-sam.md",
       "book/appendix/c8-ranking-and-log.md",
+      "book/appendix/c9-faq-chatbot-without-generation.md",
       "book/appendix/d1-graphics.md",
       "book/appendix/d2-rendering-math.md",
       "book/appendix/d3-unity-gc.md",
