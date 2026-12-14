@@ -107,6 +107,10 @@ export const sidebar = [
         "link": "/book/part3/ch10-design-starting-point"
       },
       {
+        "text": "10.4 머릿속 작업대",
+        "link": "/book/part3/ch10-4-working-memory-and-code"
+      },
+      {
         "text": "11장 모듈성 이론",
         "link": "/book/part3/ch11-modularity"
       },
@@ -243,6 +247,10 @@ export const sidebar = [
           {
             "text": "C.9 지어내지 않는 챗봇",
             "link": "/book/appendix/c9-faq-chatbot-without-generation"
+          },
+          {
+            "text": "C.10 읽을 책 지도",
+            "link": "/book/appendix/c10-ai-book-map"
           }
         ]
       },
@@ -345,6 +353,7 @@ export const parts = [
     "title": "3부 경계를 긋는 법",
     "files": [
       "book/part3/ch10-design-starting-point.md",
+      "book/part3/ch10-4-working-memory-and-code.md",
       "book/part3/ch11-modularity.md",
       "book/part3/ch12-conway-and-ai-agents.md",
       "book/part3/ch13-onprem-and-cloud.md"
@@ -389,6 +398,7 @@ export const parts = [
       "book/appendix/c7-yolo-vs-sam.md",
       "book/appendix/c8-ranking-and-log.md",
       "book/appendix/c9-faq-chatbot-without-generation.md",
+      "book/appendix/c10-ai-book-map.md",
       "book/appendix/d1-graphics.md",
       "book/appendix/d2-rendering-math.md",
       "book/appendix/d3-unity-gc.md",

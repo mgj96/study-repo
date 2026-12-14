@@ -177,6 +177,8 @@ flowchart TD
 
 *(표 설명: 이론 첫 책은 Prince, LLM을 코드로 짓는 실습은 Raschka, LLM 응용은 Huyen, 딥러닝 개관은 Chollet, 짧은 요약은 Fleuret, 언어 모델 이론은 Jurafsky & Martin, 대규모 학습의 하드웨어 쪽은 How To Scale Your Model, AI 전체 지도는 Russell & Norvig. 절반 이상이 무료로 공개돼 있다.)*
 
+> 책마다 목차, 이 책의 어느 장과 이어지는지, 읽는 순서는 [C.10 읽을 책 지도](c10-ai-book-map.md)에서 자세히 다룬다.
+
 같은 스레드의 **반대 의견**도 적어 둔다.
 - "책은 쓰이는 사이에 낡는다. 웹 가이드와 논문이 낫다." — 그래서 위 표도 날짜를 달았다.
 - "2026년에 Keras 기반 책은 권하지 않는다. 다들 PyTorch를 쓴다." 이에 "Chollet 3판은 새로 썼고 무료다"라는 답글이 붙었다. 프레임워크는 PyTorch(위 지도와 같음)로 간다는 데는 댓글이 대체로 같다.

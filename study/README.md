@@ -30,6 +30,7 @@
 ## 3부 경계를 긋는 법
 
 - [10장 설계의 출발점](book/part3/ch10-design-starting-point.md)
+- [10.4 머릿속 작업대](book/part3/ch10-4-working-memory-and-code.md)
 - [11장 모듈성 이론](book/part3/ch11-modularity.md)
 - [12장 콘웨이 법칙과 AI 에이전트](book/part3/ch12-conway-and-ai-agents.md)
 - [13장 어디에 둘까: 온프레미스와 클라우드](book/part3/ch13-onprem-and-cloud.md)
@@ -62,6 +63,7 @@
 - [부록 C AI·머신러닝 · C.7 YOLO vs SAM 2](book/appendix/c7-yolo-vs-sam.md)
 - [부록 C AI·머신러닝 · C.8 랭킹 알고리듬과 정리](book/appendix/c8-ranking-and-log.md)
 - [부록 C AI·머신러닝 · C.9 지어내지 않는 챗봇](book/appendix/c9-faq-chatbot-without-generation.md)
+- [부록 C AI·머신러닝 · C.10 읽을 책 지도](book/appendix/c10-ai-book-map.md)
 - [부록 D 그래픽스와 Unity · D.1 컴퓨터 그래픽스](book/appendix/d1-graphics.md)
 - [부록 D 그래픽스와 Unity · D.2 렌더링 수학과 ML 비교](book/appendix/d2-rendering-math.md)
 - [부록 D 그래픽스와 Unity · D.3 Unity GC](book/appendix/d3-unity-gc.md)
