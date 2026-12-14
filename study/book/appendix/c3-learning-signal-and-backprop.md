@@ -233,6 +233,8 @@ $$
 - 역전파는 **모든 딥러닝의 학습 엔진**. 트랜스포머·CNN·확산모델 전부 이걸로 학습된다.
 - 계산 그래프 + 연쇄법칙 = 오늘날 **자동 미분(autograd)** 프레임워크(PyTorch·TensorFlow)의 원리. 우리가 수식을 직접 안 짜도 프레임워크가 계산 그래프를 만들어 역전파를 자동 수행.
 
+`그림으로 보기`: [Neural Networks from Scratch — an interactive guide](https://aegeorge42.github.io/) — 순전파와 역전파를 단계별로 직접 눌러 보며 따라간다 (2026-12 접속 확인)
+
 ---
 
 ### 용어 사전

@@ -155,6 +155,10 @@ flowchart TD
 직관은 거의 빗나간다 → 프로파일링으로 진짜 병목(3%)을 찾고 거기만.
 출처: [Knuth 원문 맥락](https://probablydance.com/2025/06/19/revisiting-knuths-premature-optimization-paper/)
 
+#### 고를 지표는 한두 개
+지표를 열 개 걸어 두면 아무것도 고르지 못한다. YC의 조언 모음은 초기 회사에 "성공을 잴 **핵심 지표 한두 개**를 일찍 고르고, 할 일은 거의 전적으로 그 지표에 주는 영향으로 고르라"고 한다. 회사 경영 조언이지만 기술 결정에도 그대로 쓸 수 있다. 위 목록에서 이번 문제에 맞는 **한 쌍**(얻을 축 하나, 지킬 축 하나)만 고르고 나머지는 지켜보기만 한다.
+출처: [YC's essential startup advice](https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice) (회사 글, 2026-12 원문 확인)
+
 ### 4. 한 장 요약 — 판단 순서
 
 ```

@@ -176,6 +176,8 @@ flowchart TB
 
 `참조`: [The Book of Shaders](https://thebookofshaders.com/) · [LearnOpenGL – Shaders](https://learnopengl.com/Getting-started/Shaders)
 
+`그림으로 보기`: [The Vulkan Kitchen](https://fremaconsulting.ch/blog/vulkan) — 그래픽스 파이프라인을 부엌에 빗대 단계별로 · [Modern rendering culling techniques](https://krupitskas.com/posts/modern_culling_techniques/) — 안 보이는 것을 그리기 전에 걸러내는 컬링 기법들 (2026-12 접속 확인)
+
 ---
 
 ## D.1.4 3부. 조명과 셰이딩

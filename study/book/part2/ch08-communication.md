@@ -71,6 +71,8 @@ flowchart TB
 - **LLM API 호출**: 토큰을 잘게 여러 번 요청하면 왕복이 누적 → 한 번에 충분한 context로
   보내는 게 유리(단 너무 크면 처리 지연·비용↑ — 트레이드오프).
 
+`그림으로 보기`: [HTTP 요청 하나의 200ms](https://200ms.thenodebook.com/) — 요청 하나가 DNS·TCP·TLS·커널·이벤트 루프·DB를 거쳐 돌아오는 과정을 단계별 애니메이션으로 · [Networking and the Internet](https://fazamhd.com/mental-models/networking/) — 네트워크 계층을 그림으로 (2026-12 접속 확인)
+
 ## 8.2 웹 통신·API 방식 — SOAP·REST·JSON·gRPC·GraphQL (자바 렌즈)
 
 > 관점: "SOAP 통신? JSON 통신?"이 헷갈리는 이유는 **두 축을 섞어서**다 — **① 데이터 형식**(JSON·XML)과 **② 통신 방식**(SOAP·REST…)은 다른 층이다.

@@ -357,6 +357,8 @@ flowchart LR
 
 `참조`: [Google ML Crash Course – Generalization](https://developers.google.com/machine-learning/crash-course/generalization/peril-of-overfitting) · [위키백과: 과적합](https://ko.wikipedia.org/wiki/과적합)
 
+`그림으로 보기`: [MLU-Explain](https://mlu-explain.github.io/) — 선형·로지스틱 회귀, 편향-분산, 신경망 같은 ML 기초를 스크롤하며 보는 애니메이션 설명 모음 (2026-12 접속 확인)
+
 ---
 
 ## C.1.5 2부. 신경망 (딥러닝)

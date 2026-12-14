@@ -160,6 +160,28 @@ flowchart TD
 
 ---
 
+### 📚 책·강의 갱신 (2026-12, 커뮤니티 추천)
+
+> 출처 등급: **트렌드 기록**. Hacker News 「Ask HN: Technical books for learning AI?」(2026-12-11, 댓글 약 160개)와 「Ask HN: What are the best resources today for learning AI/LLMs」(2024-07)에서 **여러 사람이 꼽은 것**만 골랐다. 위 지도에 이미 있는 3Blue1Brown·d2l·CS231n·Andrew Ng은 뺐다. 링크는 2026-12에 열리는지 확인했다.
+
+| 목적 | 자료 | 무엇을 얻나 | 값 |
+|------|------|------------|----|
+| 이론 첫 책 | Simon Prince, *Understanding Deep Learning* (MIT Press) — [udlbook](https://udlbook.github.io/udlbook/) | 그림이 많은 딥러닝 이론, 장마다 노트북 | 무료 PDF |
+| LLM 직접 짓기 | Sebastian Raschka, *Build a Large Language Model (From Scratch)* — [코드 저장소](https://github.com/rasbt/LLMs-from-scratch) | GPT형 모델을 처음부터 코드로 짓고 사전학습·파인튜닝 | 코드 무료, 책 유료 |
+| LLM으로 제품 만들기 | Chip Huyen, *AI Engineering* (O'Reilly) | 파운데이션 모델 응용 전반(평가·RAG·에이전트) | 유료 |
+| 딥러닝 개관 | François Chollet, *Deep Learning with Python* 3판 — [온라인](https://deeplearningwithpython.io/) | 신경망 전반, 이론과 실습의 균형 | 온라인 무료 |
+| 들고 다니는 요약 | François Fleuret, *The Little Book of Deep Learning* — [PDF](https://fleuret.org/public/lbdl.pdf) | 짧은 핵심 정리 | 무료 |
+| 언어 모델·트랜스포머 | Jurafsky & Martin, *Speech and Language Processing* 3판 초안 — [온라인](https://web.stanford.edu/~jurafsky/slp3/) | 개념과 수식을 읽기 쉽게 | 온라인 무료 |
+| 규모와 하드웨어 | *How To Scale Your Model* — [온라인](https://jax-ml.github.io/scaling-book/) | 모델 구조를 하드웨어·확장성 관점으로 읽기 | 무료 |
+| AI 전체 지도 | Russell & Norvig, *Artificial Intelligence: A Modern Approach* 4판 | 분야 전체, 필요한 장만 | 유료 |
+
+*(표 설명: 이론 첫 책은 Prince, LLM을 코드로 짓는 실습은 Raschka, LLM 응용은 Huyen, 딥러닝 개관은 Chollet, 짧은 요약은 Fleuret, 언어 모델 이론은 Jurafsky & Martin, 대규모 학습의 하드웨어 쪽은 How To Scale Your Model, AI 전체 지도는 Russell & Norvig. 절반 이상이 무료로 공개돼 있다.)*
+
+같은 스레드의 **반대 의견**도 적어 둔다.
+- "책은 쓰이는 사이에 낡는다. 웹 가이드와 논문이 낫다." — 그래서 위 표도 날짜를 달았다.
+- "2026년에 Keras 기반 책은 권하지 않는다. 다들 PyTorch를 쓴다." 이에 "Chollet 3판은 새로 썼고 무료다"라는 답글이 붙었다. 프레임워크는 PyTorch(위 지도와 같음)로 간다는 데는 댓글이 대체로 같다.
+- "책 대신 AI에게 물어 배워라." — 설명을 듣는 데는 좋지만, 이 책 서문의 «추론 기법»처럼 **확인은 원문으로** 한다.
+
 ### 추천 페이싱 (한 줄)
 
 > **개념(우리 노트) → 그 개념에 필요한 수학 조각 → 사이킷런/PyTorch 실습 → Kaggle**를 한 사이클로 돈다. 수학·통계는 미리 완주하지 말고 **막힐 때 §상세에서 꺼내 판다.**

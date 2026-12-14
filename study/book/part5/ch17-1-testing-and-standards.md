@@ -84,6 +84,25 @@ void 출차_요금_계산() {
 > 도메인 로직이 두꺼우면(요금 계산 엔진) 순수 단위 테스트가 값지고, 로직이 얇고 연결이 본체인 CRUD 서비스면 통합이 값지다.
 > **"Integration-First"를 택했다면 그건 트로피 진영의 선택이고, 그 근거를 말할 수 있어야 한다** — "우리 코드의 버그는 대부분 계층 사이(쿼리·매핑·트랜잭션 경계)에서 나기 때문"이 그 답이다.
 
+#### 1-3. 이름 사전 — 피라미드 밖의 테스트들
+
+피라미드와 트로피는 단위·통합·E2E 셋으로 그린다. 하지만 실무에서는 다른 이름도 자주 듣는다. *The Good Research Code Handbook*의 «Test your code» 장이 정리한 여덟 가지를 한 줄씩 적는다. 전부 쓰자는 표가 아니라, 들었을 때 무엇인지 알아보기 위한 사전이다.
+
+| 이름 | 한 줄 | 이 책의 어디와 닿나 |
+|---|---|---|
+| **정적 검사** (static) | 실행 전에 에디터·컴파일러가 터질 곳을 찾는다 | 트로피 맨 아래 정적분석, 17.1.2 |
+| **인라인 assert** | 중간 계산이 기대값인지 코드 안에서 바로 확인 | 불변식 점검 |
+| **단위** (unit) | 함수 하나, 단위 하나 | 피라미드 바닥 |
+| **독스트링 테스트** (doctest) | 문서 속 예제가 곧 테스트 | 예제가 낡지 않게 |
+| **통합** (integration) | 여러 함수가 함께 맞게 도는지 | 트로피 몸통 |
+| **스모크** (smoke) | 큰 코드가 중간에 터지지 않는지만 본다 | 배포 직후 확인 |
+| **회귀** (regression) | 예전 버전과 같은 출력을 내는지 | 14.1.4 Scientist, 14.3 옛/새 결과 비교 |
+| **E2E** (end-to-end) | 로봇이 버튼을 눌러 앱 전체를 확인 | 피라미드 꼭대기 |
+
+*(표 설명: 테스트 이름은 무엇을 얼마나 넓게 보느냐로 나뉜다. 실행 전 검사(정적), 코드 안 확인(assert), 함수 하나(단위), 문서 예제(doctest), 여러 함수 연결(통합), 큰 흐름이 터지지 않는지(스모크), 예전과 같은 결과인지(회귀), 화면을 실제로 누르는 전체 확인(E2E) 순으로 넓어진다.)*
+
+> 회귀 테스트가 특히 쓸모 있는 곳은 **운영 중인 구조 바꾸기**다. "옮기는 동안은 동작을 그대로 옮긴다"(14.1.4)를 확인하는 방법이 곧 회귀 테스트다.
+
 ---
 
 ### 17.1.1.2 테스트 더블 5종 — "mock"이라 부르는 것들의 정체
@@ -222,6 +241,7 @@ Parking p = aParking()                 // 모든 필드에 유효한 기본값
 - Dodds, K. C. *The Testing Trophy and Testing Classifications* — https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications
 - Meszaros, G. *xUnit Test Patterns: Refactoring Test Code.* Addison-Wesley, 2007 — 테스트 더블 분류
 - Fowler, M. *Mocks Aren't Stubs.* 2004 — https://martinfowler.com/articles/mocksArentStubs.html
+- Mineault, P. J. & The Good Research Code Handbook Community (2021). *The Good Research Code Handbook*, «Test your code» 장 — 테스트 이름 8종 ✔ (원문 저장소 마크다운으로 확인). https://goodresearch.dev
 - Spring Framework Reference, *Testing / Transaction Management* — 자동 롤백의 공식 동작
 
 _짧은 인용은 출처 표기. 프레임워크 버전에 따라 테스트 동작 세부는 달라질 수 있다._

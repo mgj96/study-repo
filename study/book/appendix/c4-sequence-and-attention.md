@@ -342,6 +342,8 @@ flowchart TB
 - **범용성**: 번역용으로 나왔지만, 인코더만(BERT류 이해), 디코더만(GPT류 생성)으로 갈라져 오늘날 거의 모든 LLM의 뼈대가 됨.
 - **남은 과제**: O(n²) 때문에 긴 문맥이 비쌈 → FlashAttention·희소 어텐션·선형 어텐션 등 후속 연구가 이를 공략.
 
+`그림으로 보기`: [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) — 브라우저에서 작은 GPT 모델을 돌리며 임베딩 → 어텐션 → 다음 토큰 확률까지 한 단계씩 본다 (2026-12 접속 확인)
+
 ---
 
 ### 용어 사전 (핵심)
