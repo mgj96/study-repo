@@ -245,7 +245,7 @@ export const sidebar = [
             "link": "/book/appendix/c9-faq-chatbot-without-generation"
           },
           {
-            "text": "C.10 챗봇 아키텍처 한 장",
+            "text": "C.10 챗봇 아키텍처 큰 그림",
             "link": "/book/appendix/c10-chatbot-architecture"
           }
         ]
