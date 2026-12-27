@@ -243,6 +243,10 @@ export const sidebar = [
           {
             "text": "C.9 지어내지 않는 챗봇",
             "link": "/book/appendix/c9-faq-chatbot-without-generation"
+          },
+          {
+            "text": "C.10 챗봇 아키텍처 한 장",
+            "link": "/book/appendix/c10-chatbot-architecture"
           }
         ]
       },
@@ -389,6 +393,7 @@ export const parts = [
       "book/appendix/c7-yolo-vs-sam.md",
       "book/appendix/c8-ranking-and-log.md",
       "book/appendix/c9-faq-chatbot-without-generation.md",
+      "book/appendix/c10-chatbot-architecture.md",
       "book/appendix/d1-graphics.md",
       "book/appendix/d2-rendering-math.md",
       "book/appendix/d3-unity-gc.md",
