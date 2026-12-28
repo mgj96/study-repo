@@ -5,6 +5,8 @@
 - [부록 A 언어와 도구 · A.1 Java](a1-java.md)
 - [부록 A 언어와 도구 · A.2 다른 언어로 옮겨가기](a2-other-languages.md)
 - [부록 A 언어와 도구 · A.3 개발 도구와 LLM](a3-tools-and-llm.md)
+- [부록 A 언어와 도구 · A.4 Rattle](a4-rattle.md)
+- [부록 A 언어와 도구 · A.5 Rattle 공식 가이드 번역](a5-rattle-guide-ko.md)
 - [부록 B 수학](b-math.md)
 - [부록 C AI·머신러닝 · C.1 큰 그림](c1-big-picture.md)
 - [부록 C AI·머신러닝 · C.2 학습 경로와 신경망 종류](c2-curriculum-and-nn-types.md)

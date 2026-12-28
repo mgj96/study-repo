@@ -52,6 +52,8 @@
 - [부록 A 언어와 도구 · A.1 Java](book/appendix/a1-java.md)
 - [부록 A 언어와 도구 · A.2 다른 언어로 옮겨가기](book/appendix/a2-other-languages.md)
 - [부록 A 언어와 도구 · A.3 개발 도구와 LLM](book/appendix/a3-tools-and-llm.md)
+- [부록 A 언어와 도구 · A.4 Rattle](book/appendix/a4-rattle.md)
+- [부록 A 언어와 도구 · A.5 Rattle 공식 가이드 번역](book/appendix/a5-rattle-guide-ko.md)
 - [부록 B 수학](book/appendix/b-math.md)
 - [부록 C AI·머신러닝 · C.1 큰 그림](book/appendix/c1-big-picture.md)
 - [부록 C AI·머신러닝 · C.2 학습 경로와 신경망 종류](book/appendix/c2-curriculum-and-nn-types.md)

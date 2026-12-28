@@ -191,6 +191,14 @@ export const sidebar = [
           {
             "text": "A.3 개발 도구와 LLM",
             "link": "/book/appendix/a3-tools-and-llm"
+          },
+          {
+            "text": "A.4 Rattle (증명하는 언어)",
+            "link": "/book/appendix/a4-rattle"
+          },
+          {
+            "text": "A.5 Rattle 공식 가이드 번역",
+            "link": "/book/appendix/a5-rattle-guide-ko"
           }
         ]
       },
@@ -383,6 +391,8 @@ export const parts = [
       "book/appendix/a1-java.md",
       "book/appendix/a2-other-languages.md",
       "book/appendix/a3-tools-and-llm.md",
+      "book/appendix/a4-rattle.md",
+      "book/appendix/a5-rattle-guide-ko.md",
       "book/appendix/b-math.md",
       "book/appendix/c1-big-picture.md",
       "book/appendix/c2-curriculum-and-nn-types.md",
